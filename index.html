@@ -1,0 +1,685 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070814" />
+  <title>ClipSave HD - Downloader Aman</title>
+  <style>
+    :root {
+      --bg: #070814;
+      --bg2: #0d1022;
+      --card: rgba(255, 255, 255, .085);
+      --card2: rgba(255, 255, 255, .13);
+      --text: #f8fbff;
+      --muted: #a8b1c8;
+      --line: rgba(255,255,255,.14);
+      --accent: #8b5cf6;
+      --accent2: #06b6d4;
+      --hot: #fb7185;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --shadow: 0 25px 90px rgba(0,0,0,.45);
+      --r: 28px;
+    }[data-theme="light"] {
+  --bg: #f5f7fb;
+  --bg2: #ffffff;
+  --card: rgba(255,255,255,.86);
+  --card2: rgba(255,255,255,.98);
+  --text: #101827;
+  --muted: #5f6b82;
+  --line: rgba(15,23,42,.13);
+  --shadow: 0 25px 70px rgba(15,23,42,.14);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 8% -12%, rgba(139,92,246,.48), transparent 34%),
+    radial-gradient(circle at 92% 4%, rgba(6,182,212,.28), transparent 34%),
+    radial-gradient(circle at 50% 110%, rgba(251,113,133,.18), transparent 38%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  padding: 16px;
+}
+
+button, input, select { font: inherit; }
+code { color: inherit; }
+
+.app { width: min(1120px, 100%); margin: 0 auto; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(18px);
+}
+
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.logo {
+  width: 46px; height: 46px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center;
+  color: white; font-weight: 1000; letter-spacing: -1px;
+  box-shadow: 0 16px 38px rgba(139,92,246,.3);
+}
+.brand b { display: block; font-size: 16px; }
+.brand span { color: var(--muted); font-size: 12px; }
+
+.nav { display: flex; gap: 8px; align-items: center; }
+.nav a, .icon-btn {
+  min-height: 42px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 850;
+  font-size: 13px;
+  cursor: pointer;
+}
+.icon-btn { width: 42px; padding: 0; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel, .card {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: linear-gradient(180deg, var(--card2), var(--card));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.hero-main { padding: clamp(22px, 4vw, 40px); position: relative; min-height: 370px; display: flex; flex-direction: column; justify-content: space-between; }
+.badge {
+  width: fit-content;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 13px; font-weight: 850;
+}
+h1 { margin: 18px 0 12px; font-size: clamp(38px, 8vw, 76px); line-height: .92; letter-spacing: -3.2px; }
+.grad { background: linear-gradient(90deg, var(--text), #c4b5fd 52%, #67e8f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 720px; }
+
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+.stat { padding: 14px; border-radius: 20px; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+.stat b { display: block; font-size: 18px; }
+.stat span { color: var(--muted); font-size: 12px; }
+
+.mock { padding: 16px; min-height: 370px; }
+.phone {
+  min-height: 338px;
+  height: 100%;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  background: #05060c;
+  color: white;
+}
+.screen {
+  height: 100%;
+  min-height: 308px;
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,.12);
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.6)),
+    radial-gradient(circle at 75% 14%, rgba(6,182,212,.42), transparent 31%),
+    radial-gradient(circle at 28% 80%, rgba(139,92,246,.42), transparent 34%),
+    linear-gradient(135deg, #17172a, #070814);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+.mock-top { display: flex; justify-content: space-between; color: rgba(255,255,255,.72); font-size: 12px; }
+.play { width: 88px; height: 88px; border-radius: 999px; margin: auto; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(12px); font-size: 32px; }
+.quality-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.q { padding: 11px 8px; border-radius: 16px; text-align: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); font-size: 12px; font-weight: 950; }
+
+.workspace { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; align-items: start; }
+.card-body { padding: 18px; }
+.title-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+h2 { margin: 0; font-size: 20px; letter-spacing: -.4px; }
+.pill { color: #cffafe; font-size: 12px; background: rgba(6,182,212,.15); border: 1px solid rgba(103,232,249,.24); padding: 6px 10px; border-radius: 999px; font-weight: 850; white-space: nowrap; }
+[data-theme="light"] .pill { color: #155e75; }
+
+label { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: 13px; font-weight: 900; }
+.hint { color: var(--muted); font-size: 12px; font-weight: 700; }
+
+.url-wrap { position: relative; }
+input, select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  outline: none;
+  padding: 15px;
+  background: rgba(0,0,0,.2);
+  color: var(--text);
+  transition: .2s ease;
+}
+[data-theme="light"] input, [data-theme="light"] select { background: rgba(255,255,255,.75); }
+input:focus, select:focus { border-color: rgba(103,232,249,.6); box-shadow: 0 0 0 4px rgba(6,182,212,.12); }
+input::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.url-wrap input { padding-right: 112px; }
+
+.paste-btn {
+  position: absolute; right: 8px; bottom: 8px;
+  min-height: 38px; padding: 0 13px;
+  border-radius: 13px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.1); color: var(--text);
+  cursor: pointer; font-weight: 900;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 185px; gap: 12px; margin-top: 14px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+button, a.btn {
+  border: 0;
+  border-radius: 18px;
+  min-height: 52px;
+  padding: 15px 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+  font-weight: 950;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 14px 34px rgba(139,92,246,.28);
+}
+button.secondary, a.secondary { background: rgba(255,255,255,.1); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+button.danger { background: rgba(251,113,133,.12); color: #fecdd3; border: 1px solid rgba(251,113,133,.28); box-shadow: none; }
+button:active, a.btn:active { transform: translateY(1px); }
+
+.status { margin-top: 14px; padding: 14px; border-radius: 18px; background: rgba(0,0,0,.18); border: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.55; min-height: 52px; }
+.status.ok { color: #bbf7d0; border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.08); }
+.status.warn { color: #fde68a; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.08); }
+.status.err { color: #fecdd3; border-color: rgba(251,113,133,.35); background: rgba(251,113,133,.08); }
+
+.preview-wrap { margin-top: 14px; display: none; }
+video { width: 100%; max-height: 430px; border-radius: 22px; background: #000; border: 1px solid var(--line); display: block; }
+
+.platforms { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.platform { padding: 12px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 950; }
+.platform span { color: var(--muted); font-size: 12px; font-weight: 750; }
+.notice { margin-top: 14px; padding: 14px; border-radius: 20px; border: 1px solid rgba(251,191,36,.28); background: rgba(251,191,36,.08); color: color-mix(in srgb, var(--text) 86%, #fbbf24); font-size: 13px; line-height: 1.6; }
+
+.list { display: grid; gap: 10px; margin-top: 12px; max-height: 438px; overflow: auto; padding-right: 2px; }
+.item { padding: 13px; border-radius: 18px; background: rgba(0,0,0,.16); border: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.45; word-break: break-word; }
+.item-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.item b { color: var(--text); }
+.small-btn, .item button { min-height: auto; padding: 8px 10px; border-radius: 12px; font-size: 12px; box-shadow: none; }
+
+.tutorial { margin-top: 18px; }
+.tutorial-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.steps { counter-reset: step; display: grid; gap: 10px; }
+.step { position: relative; padding: 14px 14px 14px 52px; border-radius: 20px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--muted); line-height: 1.55; font-size: 14px; }
+.step::before { counter-increment: step; content: counter(step); position: absolute; left: 14px; top: 14px; width: 26px; height: 26px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; display: grid; place-items: center; font-size: 13px; font-weight: 1000; }
+.step b { display: block; color: var(--text); margin-bottom: 3px; }
+
+.file-card { margin-top: 12px; border: 1px solid var(--line); border-radius: 20px; background: rgba(0,0,0,.18); overflow: hidden; }
+.file-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 950; }
+pre { margin: 0; padding: 14px; overflow: auto; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+.faq { margin-top: 18px; display: grid; gap: 10px; }
+details { border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.055); padding: 14px; }
+summary { cursor: pointer; font-weight: 950; }
+details p { color: var(--muted); line-height: 1.6; margin: 10px 0 0; }
+
+.footer { margin: 22px 0 8px; color: color-mix(in srgb, var(--muted) 70%, transparent); text-align: center; font-size: 12px; line-height: 1.55; }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%) translateY(18px); background: rgba(15,23,42,.94); color: white; border: 1px solid rgba(255,255,255,.13); border-radius: 999px; padding: 11px 14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: .22s ease; font-size: 13px; z-index: 999; max-width: calc(100vw - 28px); text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 920px) {
+  .topbar { position: relative; }
+  .hero, .workspace, .tutorial-grid { grid-template-columns: 1fr; }
+  .hero-main { min-height: auto; }
+  .mock { min-height: auto; }
+}
+@media (max-width: 640px) {
+  body { padding: 13px; }
+  .nav a { display: none; }
+  .brand span { display: none; }
+  h1 { letter-spacing: -2.2px; }
+  .hero-stats, .form-grid, .actions, .platforms { grid-template-columns: 1fr; }
+  .card-body { padding: 15px; }
+  .url-wrap input { padding-right: 15px; padding-bottom: 58px; }
+  .paste-btn { left: 8px; right: 8px; }
+}
+
+  </style>
+</head>
+<body data-theme="dark">
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">HD</div>
+        <div><b>ClipSave HD</b><span>Downloader aman + tutorial Vercel</span></div>
+      </div>
+      <div class="nav">
+        <a href="#download">Downloader</a>
+        <a href="#tutorial">Pasang Vercel</a>
+        <button class="icon-btn" id="sampleBtn" title="Isi contoh link">↯</button>
+        <button class="icon-btn" id="themeBtn" title="Ganti tema">☾</button>
+      </div>
+    </header><section class="hero">
+  <div class="panel hero-main">
+    <div>
+      <div class="badge">⚡ 1 file HTML • siap upload ke Vercel</div>
+      <h1><span class="grad">HD Downloader</span><br>buat konten sendiri.</h1>
+      <p class="sub">Tempel link video langsung, preview, lalu download. Aplikasi ini dibuat untuk file video milik sendiri, video bebas lisensi, CDN/server pribadi, atau link yang memang punya izin unduh.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>1080p</b><span>kalau sumber mendukung</span></div>
+      <div class="stat"><b>Direct</b><span>mp4/webm/mov</span></div>
+      <div class="stat"><b>Vercel</b><span>tutorial lengkap</span></div>
+    </div>
+  </div>
+
+  <div class="panel mock">
+    <div class="phone">
+      <div class="screen">
+        <div class="mock-top"><span>Preview Mode</span><span>HD</span></div>
+        <div class="play">▶</div>
+        <div class="quality-grid">
+          <div class="q">720p</div>
+          <div class="q">1080p</div>
+          <div class="q">Original</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="workspace" id="download">
+  <div class="card">
+    <div class="card-body">
+      <div class="title-row">
+        <h2>Downloader</h2>
+        <div class="pill">Mode aman</div>
+      </div>
+
+      <div class="url-wrap">
+        <label for="url">Link video <span class="hint">contoh: .mp4 / .webm / .mov</span></label>
+        <input id="url" placeholder="https://contoh.com/video-1080p.mp4" autocomplete="off" inputmode="url" />
+        <button class="paste-btn" id="pasteBtn" type="button">Paste link</button>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="name">Nama file <span class="hint">bisa diedit</span></label>
+          <input id="name" placeholder="video-hd-1080p.mp4" autocomplete="off" />
+        </div>
+        <div>
+          <label for="quality">Target kualitas</label>
+          <select id="quality">
+            <option value="1080p">HD 1080p</option>
+            <option value="720p">HD 720p</option>
+            <option value="4K">4K jika tersedia</option>
+            <option value="original">Original</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="previewBtn" class="secondary">Preview video</button>
+        <button id="downloadBtn">Download sekarang</button>
+      </div>
+
+      <div id="status" class="status">Tempel link video langsung, lalu pilih Preview atau Download.</div>
+
+      <div class="preview-wrap" id="previewWrap">
+        <video id="video" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+  </div>
+
+  <aside class="card">
+    <div class="card-body">
+      <div class="title-row">
+        <h2>Support aman</h2>
+        <div class="pill">No bypass</div>
+      </div>
+      <div class="platforms">
+        <div class="platform">Server sendiri <span>direct</span></div>
+        <div class="platform">CDN / Drive <span>izin</span></div>
+        <div class="platform">YouTube <span>resmi</span></div>
+        <div class="platform">TikTok <span>resmi</span></div>
+        <div class="platform">Instagram <span>resmi</span></div>
+        <div class="platform">Facebook <span>resmi</span></div>
+      </div>
+      <div class="notice">Aplikasi ini tidak membobol DRM, login, paywall, watermark paksa, atau sistem platform. Link halaman TikTok/YouTube/IG biasa umumnya tidak bisa langsung diunduh; gunakan fitur resmi atau konten milik sendiri.</div>
+
+      <div class="title-row" style="margin-top:18px">
+        <h2>Riwayat</h2>
+        <button id="clearBtn" class="secondary small-btn">Hapus</button>
+      </div>
+      <div id="history" class="list"></div>
+    </div>
+  </aside>
+</section>
+
+<section class="tutorial" id="tutorial">
+  <div class="card">
+    <div class="card-body">
+      <div class="title-row">
+        <h2>Tutorial pasang ke Vercel</h2>
+        <div class="pill">Paling gampang</div>
+      </div>
+
+      <div class="tutorial-grid">
+        <div>
+          <h2 style="font-size:17px;margin-bottom:10px">Cara dari HP / browser</h2>
+          <div class="steps">
+            <div class="step"><b>Copy semua kode aplikasi ini</b>Buka file canvas/kode ini, pilih semua, lalu salin.</div>
+            <div class="step"><b>Buat file index.html</b>Pakai aplikasi text editor di HP, atau GitHub web, lalu buat file bernama <code>index.html</code>.</div>
+            <div class="step"><b>Upload ke GitHub</b>Buat repository baru, masukkan file <code>index.html</code> di halaman utama/root repo, lalu commit.</div>
+            <div class="step"><b>Buka Vercel</b>Login ke Vercel, pilih Add New / New Project, hubungkan GitHub, lalu pilih repository tadi.</div>
+            <div class="step"><b>Deploy</b>Framework preset pilih Other atau biarkan default. Build Command kosong, Output Directory kosong, lalu klik Deploy.</div>
+            <div class="step"><b>Selesai</b>Setelah selesai, Vercel kasih link seperti <code>nama-project.vercel.app</code>. Buka link itu di HP.</div>
+          </div>
+        </div>
+
+        <div>
+          <h2 style="font-size:17px;margin-bottom:10px">Cara dari laptop / Termux</h2>
+          <div class="steps">
+            <div class="step"><b>Buat folder project</b>Buat folder bernama <code>clipsave-hd</code>, lalu taruh file <code>index.html</code> di dalamnya.</div>
+            <div class="step"><b>Install Vercel CLI</b>Jalankan perintah <code>npm i -g vercel</code> kalau Node.js sudah terpasang.</div>
+            <div class="step"><b>Login Vercel</b>Jalankan <code>vercel login</code>, lalu masuk pakai akun Vercel kamu.</div>
+            <div class="step"><b>Deploy production</b>Di folder project, jalankan <code>vercel --prod</code>, ikuti pertanyaan yang muncul, lalu tunggu link keluar.</div>
+            <div class="step"><b>Update aplikasi</b>Kalau kode diubah, jalankan lagi <code>vercel --prod</code> atau push ulang ke GitHub.</div>
+            <div class="step"><b>Pasang ke layar utama</b>Buka link Vercel di Chrome HP, tekan menu titik tiga, lalu Add to Home Screen.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-head">
+          <span>Struktur file Vercel</span>
+          <button class="secondary small-btn" id="copyStructure">Copy</button>
+        </div>
+        <pre id="structureText">clipsave-hd/
+
+└── index.html</pre> </div>
+
+<div class="file-card">
+        <div class="file-head">
+          <span>Perintah deploy CLI</span>
+          <button class="secondary small-btn" id="copyCli">Copy</button>
+        </div>
+        <pre id="cliText">npm i -g vercel
+
+vercel login vercel --prod</pre> </div>
+
+<div class="faq">
+        <details open>
+          <summary>Kenapa link TikTok/YouTube biasa tidak langsung bisa?</summary>
+          <p>Karena link itu biasanya halaman web, bukan file video langsung. Browser tidak bisa mengambil video 1080p dari platform kalau file aslinya dilindungi sistem platform, login, atau aturan hak cipta.</p>
+        </details>
+        <details>
+          <summary>Apakah ini bisa 1080p beneran?</summary>
+          <p>Bisa kalau link sumber memang file 1080p. Aplikasi ini tidak bisa menaikkan kualitas asli video; pilihan 1080p hanya target/nama kualitas.</p>
+        </details>
+        <details>
+          <summary>Kalau Vercel error 404?</summary>
+          <p>Pastikan nama file tepat <code>index.html</code> dan posisinya di root project, bukan di dalam folder lain.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer">ClipSave HD • dibuat untuk penggunaan legal dan konten yang punya izin • kualitas mengikuti file asli sumber.</div>
+
+  </main>  <div class="toast" id="toast">Siap</div>  <script>
+    const $ = (id) => document.getElementById(id);
+    const body = document.body;
+    const urlInput = $('url');
+    const nameInput = $('name');
+    const qualityInput = $('quality');
+    const statusBox = $('status');
+    const previewWrap = $('previewWrap');
+    const video = $('video');
+    const historyBox = $('history');
+    const toast = $('toast');
+    const storageKey = 'clipsave-hd-history-v3';
+    const themeKey = 'clipsave-hd-theme-v1';
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function setStatus(text, type = '') {
+      statusBox.textContent = text;
+      statusBox.className = 'status' + (type ? ' ' + type : '');
+    }
+
+    function isValidUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch { return false; }
+    }
+
+    function isLikelyDirectVideo(rawUrl) {
+      try {
+        const path = new URL(rawUrl).pathname.toLowerCase();
+        return ['.mp4', '.webm', '.mov', '.m4v', '.mkv', '.avi'].some(ext => path.endsWith(ext));
+      } catch { return false; }
+    }
+
+    function detectPlatform(rawUrl) {
+      try {
+        const host = new URL(rawUrl).hostname.replace('www.', '').toLowerCase();
+        if (host.includes('youtube.com') || host.includes('youtu.be')) return 'YouTube';
+        if (host.includes('tiktok.com')) return 'TikTok';
+        if (host.includes('instagram.com')) return 'Instagram';
+        if (host.includes('facebook.com') || host.includes('fb.watch')) return 'Facebook';
+        if (host.includes('drive.google.com')) return 'Google Drive';
+        return host;
+      } catch { return 'Unknown'; }
+    }
+
+    function cleanFilename(name) {
+      return String(name || 'video-hd.mp4').replace(/[\\/:*?"<>|]/g, '-').trim() || 'video-hd.mp4';
+    }
+
+    function guessFilename(rawUrl) {
+      try {
+        const path = new URL(rawUrl).pathname;
+        const last = decodeURIComponent(path.split('/').filter(Boolean).pop() || 'video-hd.mp4');
+        if (last.includes('.')) return cleanFilename(last);
+      } catch {}
+      return 'video-hd.mp4';
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem(storageKey)) || []; }
+      catch { return []; }
+    }
+
+    function saveHistory(entry) {
+      const next = [entry, ...getHistory().filter(x => x.url !== entry.url)].slice(0, 12);
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      renderHistory();
+    }
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>'"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[ch]));
+    }
+
+    function renderHistory() {
+      const items = getHistory();
+      if (!items.length) {
+        historyBox.innerHTML = '<div class="item">Belum ada riwayat download.</div>';
+        return;
+      }
+      historyBox.innerHTML = items.map((item, index) => `
+        <div class="item">
+          <div class="item-top">
+            <div><b>${escapeHtml(item.name)}</b><br>${escapeHtml(item.platform)} • ${escapeHtml(item.quality)} • ${escapeHtml(item.date)}</div>
+            <button class="secondary" data-load="${index}">Pakai</button>
+          </div>
+          <div style="margin-top:7px">${escapeHtml(item.url)}</div>
+        </div>`).join('');
+
+      historyBox.querySelectorAll('[data-load]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = getHistory()[Number(btn.dataset.load)];
+          if (!item) return;
+          urlInput.value = item.url;
+          nameInput.value = item.name;
+          qualityInput.value = item.quality;
+          urlInput.dispatchEvent(new Event('input'));
+          setStatus('Link dari riwayat dimuat. Kamu bisa preview atau download ulang.', 'ok');
+          showToast('Riwayat dimuat');
+        });
+      });
+    }
+
+    function updateFilenameFromUrl() {
+      const rawUrl = urlInput.value.trim();
+      if (!nameInput.value.trim() && isValidUrl(rawUrl)) nameInput.value = guessFilename(rawUrl);
+    }
+
+    urlInput.addEventListener('input', () => {
+      updateFilenameFromUrl();
+      const rawUrl = urlInput.value.trim();
+      if (!rawUrl) return setStatus('Tempel link video langsung, lalu pilih Preview atau Download.');
+      if (!isValidUrl(rawUrl)) return setStatus('Link belum valid. Awali dengan http:// atau https://', 'err');
+      const platform = detectPlatform(rawUrl);
+      if (!isLikelyDirectVideo(rawUrl) && ['YouTube','TikTok','Instagram','Facebook'].includes(platform)) {
+        setStatus(platform + ' terdeteksi. Link halaman biasa biasanya bukan file video langsung, jadi gunakan fitur download resmi atau konten milik sendiri.', 'warn');
+      } else if (!isLikelyDirectVideo(rawUrl)) {
+        setStatus('Link valid, tapi belum terlihat seperti file video langsung. Preview/download bergantung izin server.', 'warn');
+      } else {
+        setStatus('Link video langsung terdeteksi. Siap preview atau download.', 'ok');
+      }
+    });
+
+    $('pasteBtn').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        urlInput.value = text.trim();
+        updateFilenameFromUrl();
+        urlInput.dispatchEvent(new Event('input'));
+        showToast('Link ditempel');
+      } catch {
+        setStatus('Browser tidak memberi izin clipboard. Paste manual dengan tekan lama di kolom link.', 'err');
+      }
+    });
+
+    $('sampleBtn').addEventListener('click', () => {
+      urlInput.value = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+      nameInput.value = 'sample-flower-hd.mp4';
+      qualityInput.value = '1080p';
+      urlInput.dispatchEvent(new Event('input'));
+      showToast('Contoh link dimasukkan');
+    });
+
+    $('previewBtn').addEventListener('click', () => {
+      const rawUrl = urlInput.value.trim();
+      if (!isValidUrl(rawUrl)) return setStatus('Link belum valid. Gunakan link yang diawali http:// atau https://', 'err');
+      previewWrap.style.display = 'block';
+      video.src = rawUrl;
+      video.load();
+      setStatus('Preview dimuat. Kalau tidak tampil, kemungkinan link bukan file video langsung atau server memblokir akses.', 'ok');
+      showToast('Preview dibuat');
+    });
+
+    $('downloadBtn').addEventListener('click', async () => {
+      const rawUrl = urlInput.value.trim();
+      if (!isValidUrl(rawUrl)) return setStatus('Link belum valid. Gunakan link video/file langsung.', 'err');
+
+      const filename = cleanFilename(nameInput.value.trim() || guessFilename(rawUrl));
+      const quality = qualityInput.value;
+      const platform = detectPlatform(rawUrl);
+      setStatus('Mencoba download. Kualitas ' + quality + ' hanya berhasil kalau file sumber memang menyediakan kualitas itu.', '');
+
+      try {
+        const response = await fetch(rawUrl, { mode: 'cors' });
+        if (!response.ok) throw new Error('Gagal mengambil file');
+        const blob = await response.blob();
+        if (!blob.size) throw new Error('File kosong');
+        const objectUrl = URL.createObjectURL(blob);
+        triggerDownload(objectUrl, filename);
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1600);
+        saveHistory({ url: rawUrl, name: filename, quality, platform, date: new Date().toLocaleString('id-ID') });
+        setStatus('Download dimulai. File tersimpan sesuai kualitas asli sumber.', 'ok');
+        showToast('Download dimulai');
+      } catch {
+        triggerDownload(rawUrl, filename);
+        window.open(rawUrl, '_blank', 'noopener,noreferrer');
+        saveHistory({ url: rawUrl, name: filename, quality, platform, date: new Date().toLocaleString('id-ID') });
+        setStatus('Server/browser memblokir download langsung. Link dibuka di tab baru; gunakan tombol simpan/download dari sana bila tersedia.', 'warn');
+        showToast('Dibuka di tab baru');
+      }
+    });
+
+    function triggerDownload(href, filename) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.download = filename;
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    $('clearBtn').addEventListener('click', () => {
+      localStorage.removeItem(storageKey);
+      renderHistory();
+      setStatus('Riwayat dihapus.', 'ok');
+      showToast('Riwayat dihapus');
+    });
+
+    async function copyTextFrom(id) {
+      try {
+        await navigator.clipboard.writeText($(id).textContent.trim());
+        showToast('Tersalin');
+      } catch { showToast('Gagal copy, salin manual'); }
+    }
+    $('copyStructure').addEventListener('click', () => copyTextFrom('structureText'));
+    $('copyCli').addEventListener('click', () => copyTextFrom('cliText'));
+
+    function applyTheme(theme) {
+      body.dataset.theme = theme;
+      localStorage.setItem(themeKey, theme);
+      $('themeBtn').textContent = theme === 'dark' ? '☾' : '☀';
+    }
+    $('themeBtn').addEventListener('click', () => { applyTheme(body.dataset.theme === 'dark' ? 'light' : 'dark'); showToast('Tema diganti'); });
+
+    applyTheme(localStorage.getItem(themeKey) || 'dark');
+    renderHistory();
+  </script></body>
+  </html>
